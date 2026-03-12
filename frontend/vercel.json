@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/research/:path*",
+      "destination": "https://YOUR_RENDER_BACKEND_URL/research/:path*"
+    },
+    {
+      "source": "/sessions/:path*",
+      "destination": "https://YOUR_RENDER_BACKEND_URL/sessions/:path*"
+    },
+    {
+      "source": "/upload",
+      "destination": "https://YOUR_RENDER_BACKEND_URL/upload"
+    },
+    {
+      "source": "/documents",
+      "destination": "https://YOUR_RENDER_BACKEND_URL/documents"
+    }
+  ]
+}

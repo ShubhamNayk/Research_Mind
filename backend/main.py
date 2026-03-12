@@ -20,9 +20,17 @@ from rag.ingestion import ingest_pdf, UPLOAD_PATH
 
 app = FastAPI(title="ResearchMind AI", version="1.0.0")
 
+allowed_origins = [
+    os.getenv("FRONTEND_URL", "http://localhost:5173"),
+    "http://localhost:3000",
+]
+# Support multiple Vercel preview URLs
+if os.getenv("EXTRA_CORS_ORIGINS"):
+    allowed_origins.extend(os.getenv("EXTRA_CORS_ORIGINS").split(","))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[os.getenv("FRONTEND_URL", "http://localhost:5173"), "http://localhost:3000"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

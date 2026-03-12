@@ -9,10 +9,15 @@ venv/
 # Database files (don't commit)
 backend/database/
 
+# ChromaDB
+backend/database/chroma_db/
+
 # Frontend
 node_modules/
 dist/
 .env.local
+.env.production.local
+.vercel
 
 # OS
 .DS_Store
